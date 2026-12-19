@@ -1,0 +1,3 @@
+{
+  "_comment": "Manual scanner approvals, keyed by package SHA-256. Only add an entry after inspecting a flagged file. Example: \"<sha256>\": { \"approved\": true, \"reviewedBy\": \"HarshGuruJi\", \"date\": \"2026-12-19\", \"reason\": \"Why this flag is acceptable\" }"
+}

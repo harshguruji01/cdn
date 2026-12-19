@@ -1,0 +1,18 @@
+{
+  "id": "guru-study",
+  "name": "Guru Study",
+  "type": "app",
+  "category": "education",
+  "tagline": "Smart notes, planner and focus tools for students.",
+  "description": "Guru Study is a clean study companion for students: plan your week, keep subject notes organised and track revision streaks. This sample application demonstrates the complete HarshGuruJi CDN release pipeline.",
+  "developer": "HarshGuruJi",
+  "icon": "/assets/icons/guru-study.svg",
+  "screenshots": [
+    "/assets/screenshots/guru-study-1.svg",
+    "/assets/screenshots/guru-study-2.svg",
+    "/assets/screenshots/guru-study-3.svg"
+  ],
+  "tags": ["study", "notes", "planner", "education"],
+  "featured": true,
+  "guruStoreUrl": "https://store.webguruji.online/"
+}

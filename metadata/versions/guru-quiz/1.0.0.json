@@ -1,0 +1,25 @@
+{
+  "appId": "guru-quiz",
+  "version": "1.0.0",
+  "releaseDate": "2026-12-15",
+  "published": true,
+  "latest": true,
+  "changelog": [
+    "First release of Guru Quiz.",
+    "Five topic rounds with streak scoring.",
+    "Sample demo APK for the HarshGuruJi CDN pipeline."
+  ],
+  "packages": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "filename": "guru-quiz.apk",
+      "extension": "apk",
+      "storage": "repo",
+      "size": 574,
+      "sha256": "b3a619c4e0abceec4010363d2fd70ee570d523522254bcdbc2bd62d7113ab43c",
+      "minimumOs": "Android 8.0",
+      "directDownloadUrl": "https://cdn.webguruji.online/downloads/guru-quiz/1.0.0/android/guru-quiz.apk"
+    }
+  ]
+}

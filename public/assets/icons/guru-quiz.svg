@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Guru Quiz icon">
+  <defs>
+    <linearGradient id="q" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="#0b101c"/>
+  <rect x="18" y="18" width="220" height="220" rx="46" fill="url(#q)" opacity="0.2"/>
+  <circle cx="128" cy="128" r="78" fill="url(#q)"/>
+  <path d="M112 98c0-11 8-19 19-19 12 0 20 7 20 18 0 9-5 14-12 19-6 4-9 8-9 15v4" fill="none" stroke="#061018" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="130" cy="161" r="9" fill="#061018"/>
+  <path d="M62 68l14 10M194 68l-14 10" stroke="#a5f3fc" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "appId": "guru-study",
+  "version": "1.1.0",
+  "releaseDate": "2026-12-19",
+  "published": true,
+  "latest": true,
+  "changelog": [
+    "Added a Windows x64 desktop package alongside Android.",
+    "Improved planner layout and notes search.",
+    "Updated checksums and release pages on HarshGuruJi CDN."
+  ],
+  "packages": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "filename": "guru-study.apk",
+      "extension": "apk",
+      "storage": "repo",
+      "size": 589,
+      "sha256": "7c7d2f8076ae8fffd72c510a00a0cb8c4b34a01fdd55aa7f16f52c474c229265",
+      "minimumOs": "Android 8.0",
+      "directDownloadUrl": "https://cdn.webguruji.online/downloads/guru-study/1.1.0/android/guru-study.apk"
+    },
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "filename": "guru-study-setup.zip",
+      "extension": "zip",
+      "storage": "repo",
+      "size": 372,
+      "sha256": "540fd82e4d7b8957a7c420de076b7ac31b2629a7e83ab41b05cf026efb07bde5",
+      "minimumOs": "Windows 10",
+      "directDownloadUrl": "https://cdn.webguruji.online/downloads/guru-study/1.1.0/windows-x64/guru-study-setup.zip"
+    }
+  ]
+}

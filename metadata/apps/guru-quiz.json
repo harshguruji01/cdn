@@ -1,0 +1,16 @@
+{
+  "id": "guru-quiz",
+  "name": "Guru Quiz",
+  "type": "game",
+  "category": "games",
+  "tagline": "Quick quiz battles to test your general knowledge.",
+  "description": "Guru Quiz is a fast trivia game with topic rounds, score streaks and offline play. This sample game demonstrates game releases on HarshGuruJi CDN alongside applications.",
+  "developer": "HarshGuruJi",
+  "icon": "/assets/icons/guru-quiz.svg",
+  "screenshots": [
+    "/assets/screenshots/guru-quiz-1.svg"
+  ],
+  "tags": ["quiz", "trivia", "game", "knowledge"],
+  "featured": false,
+  "guruStoreUrl": "https://store.webguruji.online/"
+}

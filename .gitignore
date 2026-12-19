@@ -1,0 +1,16 @@
+# Build output and local caches
+dist/
+.cache/
+.r2/
+.reports/
+wrangler.toml.bak
+.dev.vars
+
+# Dependencies (none required at runtime)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

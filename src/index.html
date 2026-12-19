@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HarshGuruJi CDN — Verified App &amp; Game Downloads for GuruStore</title>
+  <meta name="description" content="Official HarshGuruJi CDN: fast, checksum-verified APK, EXE, ZIP and desktop downloads for GuruStore apps and games.">
+  <link rel="canonical" href="https://cdn.webguruji.online/">
+  <meta property="og:title" content="HarshGuruJi CDN — Verified App &amp; Game Downloads">
+  <meta property="og:description" content="Fast, checksum-verified downloads for GuruStore apps and games. By HarshGuruJi.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cdn.webguruji.online/">
+  <meta property="og:image" content="https://cdn.webguruji.online/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"HarshGuruJi CDN","url":"https://cdn.webguruji.online/","description":"Verified app and game downloads for GuruStore.","publisher":{"@type":"Organization","name":"HarshGuruJi"}}
+  </script>
+  <script src="/assets/js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HarshGuruJi CDN home">
+        <span class="brand-mark" aria-hidden="true">HG</span>
+        <span class="brand-text">HarshGuruJi <span class="brand-accent">CDN</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#apps">Browse</a>
+        <a href="#categories">Categories</a>
+        <a href="#platforms">Platforms</a>
+        <a class="nav-store" href="https://store.webguruji.online/" target="_blank" rel="noopener noreferrer">GuruStore <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> By HarshGuruJi &middot; Powering GuruStore downloads</p>
+        <h1>Fast, verified downloads for every app and game.</h1>
+        <p class="hero-lead">Direct packages, SHA-256 checksums and clean release pages. Published automatically from GitHub with validation before every deploy.</p>
+        <div class="search-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <label class="sr-only" for="search-input">Search applications and games</label>
+          <input id="search-input" type="search" placeholder="Search apps, games, platforms, tags…" autocomplete="off" spellcheck="false">
+          <button id="search-clear" class="search-clear" type="button" hidden aria-label="Clear search">✕</button>
+        </div>
+        <div id="hero-stats" class="hero-stats" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="categories" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Explore</p>
+          <h2>Browse by category</h2>
+        </div>
+      </div>
+      <div id="category-chips" class="chip-row" role="group" aria-label="Filter by category"></div>
+    </section>
+
+    <section id="platforms" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Compatibility</p>
+          <h2>Platform filters</h2>
+        </div>
+      </div>
+      <div id="platform-filters" class="chip-row" role="group" aria-label="Filter by platform"></div>
+    </section>
+
+    <section id="apps" class="section container section-last">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Catalog</p>
+          <h2>Applications &amp; games</h2>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <div id="app-grid" class="app-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">🔍</div>
+        <h3>No releases match your filters</h3>
+        <p>Try a different search term or clear the category and platform filters.</p>
+        <button id="reset-filters" class="btn btn-outline" type="button">Reset filters</button>
+      </div>
+      <noscript><p class="noscript">JavaScript is required to load the release catalog. You can also open <a href="/catalog.json">catalog.json</a> directly.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">HG</span>
+        <div>
+          <strong>HarshGuruJi CDN</strong>
+          <p>Fast, verified downloads for GuruStore apps and games.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://store.webguruji.online/" target="_blank" rel="noopener noreferrer">GuruStore</a>
+        <a href="https://github.com/harshguruji01/cdn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/catalog.json">Catalog JSON</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> HarshGuruJi. All rights reserved.</span>
+      <span>Files are published only after size and SHA-256 verification.</span>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

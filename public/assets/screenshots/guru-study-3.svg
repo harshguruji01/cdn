@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Guru Study notes preview">
+  <defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset="1" stop-color="#0b3b4a"/></linearGradient></defs>
+  <rect width="800" height="480" fill="url(#bg3)"/>
+  <circle cx="700" cy="70" r="140" fill="#38bdf8" opacity="0.2"/>
+  <rect x="90" y="66" width="620" height="348" rx="26" fill="#0b101c" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="128" y="104" width="150" height="18" rx="9" fill="#ff8a3d"/>
+  <rect x="128" y="146" width="504" height="12" rx="6" fill="#fff" opacity="0.3"/>
+  <rect x="128" y="174" width="460" height="12" rx="6" fill="#fff" opacity="0.22"/>
+  <rect x="128" y="202" width="490" height="12" rx="6" fill="#fff" opacity="0.22"/>
+  <rect x="128" y="230" width="380" height="12" rx="6" fill="#fff" opacity="0.22"/>
+  <rect x="128" y="280" width="232" height="96" rx="16" fill="#131b2c"/>
+  <rect x="384" y="280" width="248" height="96" rx="16" fill="#38bdf8" opacity="0.18" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <rect x="150" y="304" width="110" height="12" rx="6" fill="#fff" opacity="0.7"/>
+  <rect x="150" y="328" width="170" height="9" rx="4" fill="#fff" opacity="0.25"/>
+  <rect x="406" y="304" width="120" height="12" rx="6" fill="#bae6fd"/>
+  <rect x="406" y="328" width="190" height="9" rx="4" fill="#fff" opacity="0.25"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "name": "harshguruji-cdn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HarshGuruJi CDN — GitHub-driven release catalog, validation pipeline and direct downloads for GuruStore.",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js",
+    "prepare-packages": "node scripts/prepare-packages.js",
+    "verify-live": "node scripts/verify-live.js",
+    "summary": "node scripts/summary.js",
+    "checksum": "node scripts/checksum.js",
+    "new-app": "node scripts/new-app.js",
+    "new-release": "node scripts/new-release.js",
+    "remove-r2": "node scripts/remove-r2.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

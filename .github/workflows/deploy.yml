@@ -1,0 +1,115 @@
+name: Validate & Deploy HarshGuruJi CDN
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cdn-deploy-main
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      CDN_BASE_URL: ${{ vars.CDN_BASE_URL || 'https://cdn.webguruji.online' }}
+      R2_BUCKET: ${{ vars.R2_BUCKET || 'guru-cdn-packages' }}
+      NODE_VERSION: '20'
+    steps:
+      - name: Checkout (full history for immutability checks)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve base ref for immutability checks
+        id: base
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "ref=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            echo "ref=${{ github.event.before }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare R2 release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/prepare-packages.js
+
+      - name: Validate manifests, packages and scans
+        env:
+          BASE_REF: ${{ steps.base.outputs.ref }}
+        run: node scripts/validate.js --base-ref "$BASE_REF" --report .cache/validation-report.json
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build static site and catalog
+        env:
+          BASE_REF: ${{ steps.base.outputs.ref }}
+          CDN_BASE_URL: ${{ env.CDN_BASE_URL }}
+        run: node scripts/build.js
+
+      - name: Check Cloudflare credentials
+        id: cf
+        shell: bash
+        run: |
+          if [ -n "${{ secrets.CLOUDFLARE_API_TOKEN }}" ] && [ -n "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Cloudflare secrets are not configured. Validation and build ran, but deployment was skipped. See docs/SETUP_GUIDE.md."
+          fi
+
+      - name: Upload large packages to R2
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && steps.cf.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ env.R2_BUCKET }}
+        run: node scripts/upload-r2.js --bucket "$R2_BUCKET"
+
+      - name: Deploy Worker and static assets
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && steps.cf.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
+
+      - name: Verify live URLs
+        id: verify
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && steps.cf.outputs.deploy == 'true'
+        env:
+          CDN_BASE_URL: ${{ env.CDN_BASE_URL }}
+        run: node scripts/verify-live.js --base "$CDN_BASE_URL" --catalog dist/catalog.json --report .cache/live-verification.json
+
+      - name: Roll back on failed verification
+        if: failure() && steps.cf.outputs.deploy == 'true' && steps.verify.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          printf 'y\n' | npx --yes wrangler@4 rollback --message "Auto-rollback: post-deploy verification failed" || true
+
+      - name: Deployment summary
+        if: always()
+        env:
+          DEPLOY_STATUS: ${{ steps.cf.outputs.deploy == 'true' && steps.verify.outcome == 'success' && 'Deployed and verified' || (steps.cf.outputs.deploy == 'true' && 'Deployment failed - previous release kept' || 'Not deployed - Cloudflare secrets missing') }}
+        run: node scripts/summary.js --report .cache/validation-report.json --catalog dist/catalog.json --deploy-status "$DEPLOY_STATUS" >> "$GITHUB_STEP_SUMMARY"
