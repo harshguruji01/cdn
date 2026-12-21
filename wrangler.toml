@@ -4,7 +4,7 @@
 #   Workers & Pages → harshguruji-cdn → Settings → Domains & Routes.
 # See docs/SETUP_GUIDE.md for full manual setup.
 
-name = "harshguruji-cdn"
+name = "cdn"
 main = "cloudflare/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
@@ -20,9 +20,11 @@ not_found_handling = "404-page"
 # directly from static assets for speed.
 run_worker_first = ["/downloads/*"]
 
-[[r2_buckets]]
-binding = "PACKAGES"
-bucket_name = "guru-cdn-packages"
+# R2 bucket binding disabled (not needed for < 25 MiB static repo packages).
+# Uncomment only after creating the 'guru-cdn-packages' bucket in Cloudflare R2.
+# [[r2_buckets]]
+# binding = "PACKAGES"
+# bucket_name = "guru-cdn-packages"
 
 [vars]
 CDN_BASE_URL = "https://cdn.webguruji.online"
