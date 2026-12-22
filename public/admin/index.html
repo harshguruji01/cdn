@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GuruCDN Admin — HarshGuruJi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root{--bg:#060913;--card:rgba(15,23,42,.85);--solid:#0f172a;--border:rgba(148,163,184,.18);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--grad:linear-gradient(135deg,#2563eb,#06b6d4);--green:#10b981;--red:#ef4444;}
+    [data-theme="light"]{--bg:#f1f5f9;--card:rgba(255,255,255,.94);--solid:#fff;--border:rgba(15,23,42,.12);--text:#0f172a;--muted:#475569;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,.16),transparent 36%),var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
+    .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+    .gate-card{width:100%;max-width:420px;background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:24px;padding:30px 26px;box-shadow:0 28px 70px rgba(0,0,0,.5);}
+    .badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.32);color:var(--accent);font-size:.72rem;font-weight:800;margin-bottom:12px;}
+    h1{font-size:1.4rem;font-weight:800;margin-bottom:4px;}
+    h3{font-size:1rem;font-weight:800;margin-bottom:6px;}
+    .muted{color:var(--muted);font-size:.84rem;}
+    .field{margin-top:14px;}
+    label{display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:6px;}
+    input{width:100%;background:var(--solid);border:1px solid var(--border);border-radius:11px;padding:11px 12px;color:var(--text);font-size:.9rem;outline:none;}
+    input:focus{border-color:var(--accent);}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;border-radius:11px;border:1px solid var(--border);background:rgba(30,41,59,.75);color:var(--text);font-size:.84rem;font-weight:700;cursor:pointer;text-decoration:none;}
+    [data-theme="light"] .btn{background:#e2e8f0;}
+    .btn-primary{background:var(--grad);border-color:transparent;color:#fff;}
+    .btn-full{width:100%;margin-top:16px;padding:12px;}
+    .err{margin-top:12px;color:#fca5a5;font-size:.8rem;min-height:18px;text-align:center;}
+    .dash{display:none;max-width:1120px;margin:0 auto;padding:24px 16px 48px;}
+    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+    .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+    .kpi,.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px;}
+    .kpi{margin-bottom:0;}
+    .kpi-l{font-size:.76rem;color:var(--muted);font-weight:600;}
+    .kpi-v{font-size:1.35rem;font-weight:800;margin-top:4px;}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;}
+    table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:560px;}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;}
+    th{background:var(--solid);color:var(--muted);font-size:.72rem;text-transform:uppercase;}
+    .mono{font-family:ui-monospace,monospace;font-size:.74rem;}
+    @media(max-width:720px){.kpis{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <div class="gate" id="gateView">
+    <div class="gate-card">
+      <div style="font-size:2.2rem;margin-bottom:8px;">⚡</div>
+      <span class="badge">cdn.webguruji.online</span>
+      <h1>GuruCDN Admin</h1>
+      <p class="muted">Server-verified login &bull; 60-minute scoped session.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Admin Email</label><input type="email" id="email" placeholder="harshguruji01@gmail.com" required autocomplete="username"></div>
+        <div class="field"><label for="password">Subdomain Password</label><input type="password" id="password" placeholder="Enter subdomain password" required autocomplete="current-password"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Unlock Admin Panel →</button>
+        <div class="err" id="errMsg"></div>
+      </form>
+      <div style="margin-top:14px;display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);">
+        <a href="https://cdn.webguruji.online/" style="color:var(--muted);text-decoration:none;">← Back to Site</a>
+        <span>Secured by Cloudflare Worker</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash" id="dashView">
+    <header class="top">
+      <div>
+        <h1>⚡ GuruCDN — Admin Panel</h1>
+        <div class="muted">cdn.webguruji.online/admin/ &bull; <span id="sessionTimer">60m left</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="themeBtn">🌗 Theme</button>
+        <a class="btn" href="https://admin.webguruji.online/">🛡️ Master Command</a>
+        <button class="btn" id="lockBtn">🔒 Lock</button>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-l">Site Status</div><div class="kpi-v" id="siteStatus">Checking...</div></div>
+      <div class="kpi"><div class="kpi-l">robots.txt</div><div class="kpi-v" id="robotsStatus">Checking...</div></div>
+      <div class="kpi"><div class="kpi-l">sitemap.xml</div><div class="kpi-v" id="sitemapStatus">Checking...</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Management Tools</h3>
+      <p class="muted">Monitor SHA-256 verified <25 MB packages delivered from Cloudflare edge.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="../catalog.json">Inspect catalog.json ↗</a>
+        <a class="btn" href="https://cdn.webguruji.online/" target="_blank" rel="noopener">Open Live Site ↗</a>
+        <a class="btn" href="https://admin.webguruji.online/subscriptions.html">💳 Subscriptions &amp; UTR</a>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <script>
+    (function () {
+      const SUB = "cdn";
+      const HOST = "cdn.webguruji.online";
+      const AUTH_URL = "https://ai.webguruji.online/api/admin/subdomain-auth";
+      const STORE_KEY = "hg_subadmin_" + SUB;
+
+      function getSess() {
+        try {
+          const s = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
+          if (s && s.token && s.expiresAt && Date.now() < Number(s.expiresAt)) return s;
+        } catch (_) {}
+        return null;
+      }
+
+      function showDash(sess) {
+        document.getElementById("gateView").style.display = "none";
+        document.getElementById("dashView").style.display = "block";
+        const mins = Math.max(1, Math.round((Number(sess.expiresAt) - Date.now()) / 60000));
+        document.getElementById("sessionTimer").textContent = mins + "m left";
+        checkHealth();
+        loadWidget();
+      }
+
+      async function checkHealth() {
+        const probe = async (p, id) => {
+          const el = document.getElementById(id);
+          try {
+            const r = await fetch("https://" + HOST + p, { method: "HEAD" });
+            el.textContent = r.ok ? "ONLINE (" + r.status + ")" : "HTTP " + r.status;
+            el.style.color = r.ok ? "var(--green)" : "var(--red)";
+          } catch (_) {
+            el.textContent = "Check Live";
+          }
+        };
+        probe("/", "siteStatus");
+        probe("/robots.txt", "robotsStatus");
+        probe("/sitemap.xml", "sitemapStatus");
+      }
+
+      async function loadWidget() {}
+
+      const existing = getSess();
+      if (existing) showDash(existing);
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("errMsg");
+        const btn = document.getElementById("loginBtn");
+        err.textContent = "";
+        btn.disabled = true;
+        btn.textContent = "Verifying...";
+        try {
+          const res = await fetch(AUTH_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              subdomain: SUB,
+              email: document.getElementById("email").value.trim().toLowerCase(),
+              password: document.getElementById("password").value
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok || !data.adminSessionToken) {
+            err.textContent = data.error || "Invalid credentials.";
+            return;
+          }
+          const sess = { token: data.adminSessionToken, expiresAt: data.expiresAt, email: data.email };
+          sessionStorage.setItem(STORE_KEY, JSON.stringify(sess));
+          showDash(sess);
+        } catch (_) {
+          err.textContent = "Unable to reach authentication server.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Unlock Admin Panel →";
+        }
+      });
+
+      document.getElementById("lockBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(STORE_KEY);
+        location.reload();
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>
